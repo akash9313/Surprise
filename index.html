@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Happy Friendship Day! A special interactive celebration dedicated to true friendship." />
+  <title>Happy Friendship Day! 🤝✨</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- GSAP + ScrollTrigger -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="custom-cursor" id="customCursor"></div>
+
+  <!-- AMBIENT & CONFETTI CANVAS -->
+  <canvas id="ambient-canvas"></canvas>
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- LOADING SCREEN -->
+  <div id="loader">
+    <div class="loader__icon"></div>
+    <p class="loader__text">Weaving friendship magic...</p>
+  </div>
+
+  <!-- ═══════════ SECTION 1: HERO ═══════════ -->
+  <section id="hero" class="section">
+    <div class="hero__shapes">
+      <div class="hero__shape hero__shape--1"></div>
+      <div class="hero__shape hero__shape--2"></div>
+      <div class="hero__shape hero__shape--3"></div>
+    </div>
+
+    <!-- Sparkle & Floating Friendship Elements -->
+    <div class="hero__sparkle" style="top:15%;left:20%;--duration:2.5s;--delay:0s"></div>
+    <div class="hero__sparkle" style="top:25%;right:18%;--duration:3s;--delay:0.5s"></div>
+    <div class="hero__sparkle" style="top:60%;left:12%;--duration:3.5s;--delay:1s"></div>
+    <div class="hero__sparkle" style="top:70%;right:25%;--duration:2.8s;--delay:0.3s"></div>
+    <div class="hero__sparkle" style="top:40%;left:35%;--duration:4s;--delay:1.5s"></div>
+    <div class="hero__sparkle" style="top:30%;right:35%;--duration:3.2s;--delay:0.8s"></div>
+
+    <div class="section__container">
+      <div class="hero__badge">Happy Friendship Day 🤝</div>
+      <h1 class="hero__name" id="heroName">
+        <!-- Letters injected by JS -->
+      </h1>
+      <p class="hero__subtitle" id="heroSubtitle">
+        <!-- Injected by JS -->
+      </p>
+
+      <!-- Floating Friendship Badges -->
+      <div class="hero__tags">
+        <span class="hero__tag">#PartnersInCrime 🕵️‍♂️</span>
+        <span class="hero__tag">#CoreMemories 💛</span>
+        <span class="hero__tag">#ForeverSquad 🚀</span>
+      </div>
+    </div>
+
+    <div class="hero__scroll-cue" id="scrollCue">
+      <span>Scroll To Begin</span>
+      <div class="scroll-cue__line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SECTION 2: INTRO ═══════════ -->
+  <section id="intro" class="section">
+    <div class="section__container">
+      <div id="introLines">
+        <!-- Lines injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SECTION 3: MEMORIES POLAROID WALL ═══════════ -->
+  <section id="memories" class="section">
+    <div class="section__container">
+      <h2 class="memories__title" id="memoriesTitle">Polaroid Wall of Memories 📸</h2>
+      <p class="memories__subtitle" id="memoriesSubtitle">Tap any photo to view full screen 🔍 · Drag to scroll</p>
+      
+      <div class="memories__carousel" id="memoriesCarousel">
+        <!-- Memory cards injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SECTION 4: INTERACTIVE FRIENDSHIP CEREMONY ═══════════ -->
+  <section id="interactive" class="section">
+    <div class="section__container">
+      <h2 class="interactive__title" id="interactiveTitle">Friendship Band Ceremony 🧵</h2>
+      <p class="interactive__subtitle" id="interactiveSubtitle">Tap each Friendship Band to weave our bond & unlock your friendship status!</p>
+
+      <!-- Interactive Band Weaver Container -->
+      <div class="band-ceremony">
+        <div class="bands-grid" id="bandsGrid">
+          <!-- Friendship Bands injected by JS -->
+        </div>
+
+        <div class="ceremony-status">
+          <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+          <p class="status-text" id="statusText">0 / 4 Bands Tied — Ready to Weave!</p>
+        </div>
+
+        <!-- Badges Unlocked Container -->
+        <div class="unlocked-badges" id="unlockedBadges">
+          <!-- Badges injected dynamically on click -->
+        </div>
+
+        <!-- Hidden Trophy Card Revealed on Completion -->
+        <div class="trophy-card" id="trophyCard">
+          <div class="trophy-icon">🏆</div>
+          <h3 class="trophy-title">Friendship Sealed!</h3>
+          <p class="surprise-message" id="surpriseMessage">
+            <!-- Injected by JS -->
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SECTION 5: INSIDE JOKE & VIBE GENERATOR ═══════════ -->
+  <section id="vibe" class="section">
+    <div class="section__container">
+      <div class="vibe-card">
+        <div class="vibe-header">
+          <span class="vibe-pill">✨ Inside Joke & Memory Generator</span>
+          <h2 class="vibe-title">Friendship Vibe Check</h2>
+        </div>
+        <div class="vibe-content" id="vibeContent">
+          <p class="vibe-text" id="vibeText">Click the button below to pull a random memory or truth about us! 👇</p>
+        </div>
+        <button class="vibe-btn" id="vibeBtn" type="button">
+          <span>Reveal Random Memory 🎲</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SECTION 6: HEARTFELT WISHES ═══════════ -->
+  <section id="wishes" class="section">
+    <div class="section__container">
+      <div class="section-divider"></div>
+      <h2 class="wishes__heading" id="wishesHeading">A Toast to Our Friendship</h2>
+      <div id="wishLines">
+        <!-- Lines injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════ SECTION 7: CLOSING ═══════════ -->
+  <section id="closing" class="section">
+    <div class="balloons-container" id="balloonsContainer">
+      <!-- Floating heart balloons injected by JS -->
+    </div>
+
+    <div class="section__container">
+      <p class="closing__message" id="closingMessage">
+        <!-- Injected by JS -->
+      </p>
+      <p class="closing__subtext" id="closingSubtext">
+        <!-- Injected by JS -->
+      </p>
+      <div class="section-divider"></div>
+      <p class="closing__credit" id="closingCredit">
+        <!-- Injected by JS -->
+      </p>
+    </div>
+  </section>
+
+  <!-- SOUND TOGGLE -->
+  <button class="sound-toggle" id="soundToggle" aria-label="Toggle music" type="button">
+    <svg id="soundIcon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path id="soundOnPath" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+      <path id="soundOffPath" d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3z" style="display:none;" />
+    </svg>
+  </button>
+
+  <!-- LIGHTBOX / FULL-SCREEN PHOTO VIEWER MODAL -->
+  <div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer" type="button">&times;</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo" type="button">&#10094;</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo" type="button">&#10095;</button>
+    
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" class="lightbox-image" />
+      <div class="lightbox-info">
+        <h3 id="lightboxTitle" class="lightbox-title"></h3>
+        <p id="lightboxCaption" class="lightbox-caption"></p>
+        <span id="lightboxCounter" class="lightbox-counter"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="js/config.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/loader.js"></script>
+  <script src="js/animations.js"></script>
+  <script src="js/interactions.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

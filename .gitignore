@@ -1,0 +1,8 @@
+.vercel
+app_tmp/
+node_modules/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
